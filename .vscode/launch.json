@@ -1,0 +1,19 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "CircuitSimulator",
+            "request": "launch",
+            "mainClass": "simulator.gui.CircuitSimulator",
+            "projectName": "DigitalCircuitSimulator_508bffdf"
+        },
+        {
+            "type": "java",
+            "name": "Run Digital Circuit Simulator",
+            "request": "launch",
+            "mainClass": "simulator.gui.CircuitSimulator",
+            "projectName": "DigitalCircuitSimulator"
+        }
+    ]
+}

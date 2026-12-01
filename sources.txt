@@ -1,0 +1,14 @@
+src/simulator/service/TruthTable.java
+src/simulator/service/Simulator.java
+src/simulator/persistence/FileManager.java
+src/simulator/model/Switch.java
+src/simulator/model/Wire.java
+src/simulator/model/LED.java
+src/simulator/model/Circuit.java
+src/simulator/model/CircuitComponent.java
+src/simulator/model/LogicGate.java
+src/simulator/model/Node.java
+src/simulator/model/GateType.java
+src/simulator/gui/TruthTableDialog.java
+src/simulator/gui/CircuitSimulator.java
+src/simulator/gui/CircuitCanvas.java
