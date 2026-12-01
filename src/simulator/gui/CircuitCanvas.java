@@ -269,5 +269,13 @@ public class CircuitCanvas extends JPanel {
         }
     }
 
-    public void refresh(){ simulator.simulate(); repaint(); }
+    /** Call after the circuit is replaced: drops references to the old circuit's parts. */
+    public void refresh(){
+        selected = null;
+        dragging = null;
+        pendingFromNode = null;
+        hoverNode = null;
+        simulator.simulate();
+        repaint();
+    }
 }

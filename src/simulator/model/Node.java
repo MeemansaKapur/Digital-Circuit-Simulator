@@ -3,7 +3,7 @@ package simulator.model;
 public class Node {
     public enum NodeType { INPUT, OUTPUT }
 
-    private final int nodeNum;
+    private int nodeNum;
     private final NodeType type;
     private int posX, posY;
     private boolean value;
@@ -22,6 +22,7 @@ public class Node {
     public int getPosY()     { return posY; }
     public boolean getValue(){ return value; }
 
+    public void setNumber(int n){ nodeNum = n; }
     public void setPosX(int x){ posX = x; }
     public void setPosY(int y){ posY = y; }
     public void setValue(boolean v){ value = v; }

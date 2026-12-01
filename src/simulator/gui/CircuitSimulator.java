@@ -100,7 +100,7 @@ public class CircuitSimulator extends JFrame {
 
 
     private JPanel buildToolbar(){
-        JPanel bar = new JPanel(new FlowLayout(FlowLayout.LEFT, 4, 4));
+        JPanel bar = new JPanel(new FlowLayout(FlowLayout.LEFT, 2, 4));
         bar.setBackground(new Color(235,240,255));
         bar.setBorder(new CompoundBorder(
                 new MatteBorder(0,0,1,0, new Color(180,195,225)),
@@ -146,7 +146,9 @@ public class CircuitSimulator extends JFrame {
         JToggleButton btn = new JToggleButton(label);
         btn.setFont(new Font("Monospaced", Font.BOLD, 11));
         btn.setToolTipText(tip);
-        btn.setPreferredSize(new Dimension(64, 30));
+        // Longer labels need their natural width; keep the rest compact so the toolbar fits on one row.
+        int width = label.length() > 3 ? Math.max(64, btn.getPreferredSize().width) : 64;
+        btn.setPreferredSize(new Dimension(width, 30));
         btn.setFocusPainted(false);
         btn.setBackground(new Color(220,228,248));
         btn.setForeground(new Color(30,50,120));

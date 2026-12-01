@@ -3,6 +3,7 @@ package simulator.persistence;
 import simulator.model.*;
 import java.io.*;
 import java.nio.file.*;
+import java.util.List;
 
 public class FileManager {
 
@@ -56,12 +57,22 @@ public class FileManager {
 
     public static Circuit load(String filePath) throws IOException {
         String json = Files.readString(Path.of(filePath));
+        int previousCounter = CircuitComponent.nodeCounter;
+        try{
+            return parse(json);
+        } catch(IOException | RuntimeException ex){
+            // The open circuit stays in use after a failed load, so keep its numbering intact.
+            CircuitComponent.nodeCounter = previousCounter;
+            throw ex;
+        }
+    }
+
+    private static Circuit parse(String json) throws IOException {
         CircuitComponent.resetCounters();
         Wire.resetCounter();
 
         Circuit circuit = new Circuit(extractString(json, "name"));
-        int nc = extractInt(json, "nodeCounter");
-        CircuitComponent.nodeCounter = nc;
+        int nextNode = Math.max(1, extractInt(json, "nodeCounter"));
 
         String compsSection = extractArray(json, "components");
         for(String obj : splitObjects(compsSection)){
@@ -80,8 +91,14 @@ public class FileManager {
                 GateType gt = GateType.valueOf(type.substring(5));
                 c = new LogicGate(gt, posX, posY);
             }
+            // Wires refer to nodes by number, so each node must get its saved number back.
+            restoreNodeNumbers(c.getInputNodes(),  extractIntArray(obj, "inputNodes"));
+            restoreNodeNumbers(c.getOutputNodes(), extractIntArray(obj, "outputNodes"));
+            for(Node n : c.getAllNodes()) nextNode = Math.max(nextNode, n.getNumber() + 1);
             circuit.addComponent(c);
         }
+        // Creating the components advanced the counter, so set it only once they all exist.
+        CircuitComponent.nodeCounter = nextNode;
 
         String wiresSection = extractArray(json, "wires");
         for(String obj : splitObjects(wiresSection)){
@@ -91,6 +108,12 @@ public class FileManager {
         }
 
         return circuit;
+    }
+
+    private static void restoreNodeNumbers(List<Node> nodes, int[] saved) throws IOException {
+        if(nodes.size() != saved.length)
+            throw new IOException("Invalid circuit file: wrong number of nodes for a component");
+        for(int i=0;i<saved.length;i++) nodes.get(i).setNumber(saved[i]);
     }
 
     private static String esc(String s){ return s.replace("\\","\\\\").replace("\"","\\\""); }

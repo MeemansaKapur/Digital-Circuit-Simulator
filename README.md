@@ -21,7 +21,7 @@ java -jar DigitalCircuitSimulator.jar
 ### Option C — Compile and run manually
 ```bash
 
-javac -d out -sourcepath src $(find src -name "*.java")
+javac --release 11 -d out -sourcepath src $(find src -name "*.java")
 java -cp out simulator.gui.CircuitSimulator
 ```
 
@@ -118,7 +118,7 @@ DigitalCircuitSimulator/
 │           ├── CircuitSimulator.java   (JFrame, main entry)
 │           ├── CircuitCanvas.java      (JPanel, drawing + interaction)
 │           └── TruthTableDialog.java   (truth table viewer)
-├── out/                        ← Compiled classes
+├── out/                        ← Compiled classes (generated, not in Git)
 ├── DigitalCircuitSimulator.jar ← Runnable JAR
 ├── .vscode/
 │   ├── launch.json
